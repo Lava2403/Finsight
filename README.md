@@ -1,5 +1,9 @@
 # FinSight — Income Tax Filing Funnel & Growth Optimization
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-finsight--two--psi.vercel.app-00e676?style=for-the-badge&logo=vercel&logoColor=04130b)](https://finsight-two-psi.vercel.app)
+
+**Live Demo:** https://finsight-two-psi.vercel.app
+
 An interactive **product analytics & growth optimization case study** analyzing a simulated **10,000-user** income tax filing funnel (AY 2026–27, Apr–Jul 2026) — featuring live SQL execution, Excel PivotTable analysis, root-cause diagnostics, A/B test sizing, simulated experiment results, and a RICE-prioritized roadmap.
 
 > **Transparency Note:** Because proprietary tax-filing clickstreams aren't public, the user-level dataset and A/B test readout are **simulated** using deterministic Python scripts to demonstrate end-to-end product analytics rigor.
