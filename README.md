@@ -10,6 +10,14 @@ An interactive **product analytics & growth optimization case study** analyzing 
 
 ---
 
+## Project Overview (At a Glance)
+
+![FinSight Project Overview](docs/finsight-overview.svg)
+
+*Want to edit or explore the flowchart? Open [`docs/finsight-overview.excalidraw`](docs/finsight-overview.excalidraw) on [excalidraw.com](https://excalidraw.com) (`File → Open`).*
+
+---
+
 ## Key Funnel Findings
 
 | Funnel Stage | Users | % of Visited | Step Conv % | Dropped | Drop-Off % |
@@ -46,7 +54,8 @@ An interactive **product analytics & growth optimization case study** analyzing 
 - [`data/finsight_tax_funnel_10000.csv`](data/finsight_tax_funnel_10000.csv) — Full 10,000-row simulated dataset
 - [`excel/FinSight_Tax_Funnel_Analysis.xlsx`](excel/FinSight_Tax_Funnel_Analysis.xlsx) — Excel workbook with **`Native_Pivot`** (PivotTable + PivotChart), live formula cross-tabs (`COUNTIF`/`COUNTIFS`/`SUMIFS`), Drop-Off Reasons, A/B Test Sizing Model, and `Raw_Data`
 - [`sql/finsight_queries.sql`](sql/finsight_queries.sql) — 8 PostgreSQL / BigQuery queries (CTEs, window functions, root-cause ticket correlation, cohort seasonality, and revenue sizing)
-- [`scripts/`](scripts/) — Deterministic Python generators for the dataset and base workbook
+- [`scripts/`](scripts/) — Deterministic Python generators for the dataset, base workbook, and diagram
+- [`docs/`](docs/) — Editable Excalidraw flowchart (`finsight-overview.excalidraw`) + README-ready SVG (`finsight-overview.svg`)
 
 ## Run Locally
 

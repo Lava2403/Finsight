@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 664" width="100%" style="background:#060a08; border-radius:14px; font-family:'Segoe UI', Inter, -apple-system, sans-serif;">
+  <defs>
+    <marker id="arr_00e676" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L9,3.5 z" fill="#00e676"/></marker>
+    <marker id="arr_fbbf24" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L9,3.5 z" fill="#fbbf24"/></marker>
+    <marker id="arr_ff4d6d" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L9,3.5 z" fill="#ff4d6d"/></marker>
+    <marker id="arr_274234" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L9,3.5 z" fill="#9cb8aa"/></marker>
+    <radialGradient id="g1" cx="15%" cy="0%" r="55%"><stop offset="0%" stop-color="#00e676" stop-opacity="0.14"/><stop offset="100%" stop-color="#060a08" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx="88%" cy="10%" r="50%"><stop offset="0%" stop-color="#fbbf24" stop-opacity="0.09"/><stop offset="100%" stop-color="#060a08" stop-opacity="0"/></radialGradient>
+  </defs>
+
+  <rect width="1060" height="664" rx="14" fill="#060a08"/>
+  <rect width="1060" height="664" rx="14" fill="url(#g1)"/>
+  <rect width="1060" height="664" rx="14" fill="url(#g2)"/>
+
+  <!-- Header -->
+  <text x="530" y="46" text-anchor="middle" font-size="25" font-weight="800" fill="#ecfdf5">FinSight — Project Overview &amp; How It Works</text>
+  <text x="530" y="72" text-anchor="middle" font-size="13.5" fill="#9cb8aa">Simple flow from tax-filing problem  →  data &amp; tools  →  live dashboard  →  data-backed fix</text>
+
+  <!-- Section Labels -->
+  <text x="42" y="114" font-size="11.5" font-weight="800" letter-spacing="1.2" fill="#ff4d6d">1. WHY IT EXISTS</text>
+  <text x="42" y="238" font-size="11.5" font-weight="800" letter-spacing="1.2" fill="#00e676">2. WHAT IS INSIDE THE PROJECT</text>
+  <text x="42" y="392" font-size="11.5" font-weight="800" letter-spacing="1.2" fill="#fbbf24">3. HOW TO USE IT (4 STEPS)</text>
+  <text x="42" y="528" font-size="11.5" font-weight="800" letter-spacing="1.2" fill="#00e676">4. BUSINESS OUTCOME</text>
+
+  <!-- Row 1 -->
+  <rect x="40" y="128" width="290" height="74" rx="12" fill="#0e1712" stroke="#274234" stroke-width="2"/>
+  <text x="185.0" y="159.07999999999998" text-anchor="middle" font-size="16" font-weight="700" fill="#ecfdf5">Taxpayers Visit &amp; Start</text>
+  <text x="185.0" y="181.28" text-anchor="middle" font-size="12" fill="#9cb8aa">10,000 simulated ITR filers</text>
+  <rect x="385" y="128" width="290" height="74" rx="12" fill="#1f0d13" stroke="#ff4d6d" stroke-width="2"/>
+  <text x="530.0" y="159.07999999999998" text-anchor="middle" font-size="16" font-weight="700" fill="#ff4d6d">48.1% Drop at Upload!</text>
+  <text x="530.0" y="181.28" text-anchor="middle" font-size="12" fill="#ffc2ce">2,600 of 5,400 leave early</text>
+  <rect x="730" y="128" width="290" height="74" rx="12" fill="#1d1607" stroke="#fbbf24" stroke-width="2"/>
+  <text x="875.0" y="159.07999999999998" text-anchor="middle" font-size="16" font-weight="700" fill="#fbbf24">Only 18% Finish Filing</text>
+  <text x="875.0" y="181.28" text-anchor="middle" font-size="12" fill="#fde68a">1,800 complete (₹16.26L rev)</text>
+  <line x1="332" y1="165" x2="381" y2="165" stroke="#ff4d6d" stroke-width="2.2" marker-end="url(#arr_ff4d6d)"/>
+  <line x1="677" y1="165" x2="726" y2="165" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arr_fbbf24)"/>
+
+  <!-- Row 2 -->
+  <rect x="40" y="254" width="215" height="102" rx="12" fill="#091e13" stroke="#00e676" stroke-width="2"/>
+  <text x="147.5" y="284" text-anchor="middle" font-size="15.5" font-weight="700" fill="#00e676">10k-Row Dataset</text>
+  <text x="147.5" y="307" text-anchor="middle" font-size="12" fill="#9cb8aa">CSV + dataset.js</text>
+  <text x="147.5" y="324" text-anchor="middle" font-size="12" fill="#9cb8aa">Fixed Python seed</text>
+  <rect x="315" y="254" width="215" height="102" rx="12" fill="#0e1712" stroke="#274234" stroke-width="2"/>
+  <text x="422.5" y="284" text-anchor="middle" font-size="15.5" font-weight="700" fill="#ecfdf5">SQL Analytics</text>
+  <text x="422.5" y="307" text-anchor="middle" font-size="12" fill="#9cb8aa">8 PostgreSQL queries</text>
+  <text x="422.5" y="324" text-anchor="middle" font-size="12" fill="#9cb8aa">CTEs · Root cause · Sizing</text>
+  <rect x="560" y="254" width="215" height="102" rx="12" fill="#0e1712" stroke="#274234" stroke-width="2"/>
+  <text x="667.5" y="284" text-anchor="middle" font-size="15.5" font-weight="700" fill="#ecfdf5">Excel Workbook</text>
+  <text x="667.5" y="307" text-anchor="middle" font-size="12" fill="#9cb8aa">Native PivotTable +</text>
+  <text x="667.5" y="324" text-anchor="middle" font-size="12" fill="#9cb8aa">PivotChart + Formulas</text>
+  <rect x="805" y="254" width="215" height="102" rx="12" fill="#091e13" stroke="#00e676" stroke-width="2"/>
+  <text x="912.5" y="284" text-anchor="middle" font-size="15.5" font-weight="700" fill="#00e676">Live Web App</text>
+  <text x="912.5" y="307" text-anchor="middle" font-size="12" fill="#9cb8aa">Vercel + GitHub</text>
+  <text x="912.5" y="324" text-anchor="middle" font-size="12" fill="#9cb8aa">No login needed</text>
+  <line x1="257" y1="305" x2="311" y2="305" stroke="#00e676" stroke-width="2.2" marker-end="url(#arr_00e676)"/>
+  <line x1="532" y1="305" x2="556" y2="305" stroke="#274234" stroke-width="2.2" marker-end="url(#arr_274234)"/>
+  <line x1="777" y1="305" x2="801" y2="305" stroke="#00e676" stroke-width="2.2" marker-end="url(#arr_00e676)"/>
+
+  <!-- Row 3 -->
+  <rect x="40" y="408" width="215" height="86" rx="12" fill="#0e1712" stroke="#00e676" stroke-width="2"/>
+  <text x="147.5" y="438" text-anchor="middle" font-size="15.5" font-weight="700" fill="#ecfdf5">Filter &amp; Slice</text>
+  <text x="147.5" y="461" text-anchor="middle" font-size="12" fill="#9cb8aa">Segment · Device</text>
+  <text x="147.5" y="478" text-anchor="middle" font-size="12" fill="#9cb8aa">Channel · Month</text>
+  <rect x="295" y="408" width="215" height="86" rx="12" fill="#0e1712" stroke="#ff4d6d" stroke-width="2"/>
+  <text x="402.5" y="438" text-anchor="middle" font-size="15.5" font-weight="700" fill="#ecfdf5">Spot Friction</text>
+  <text x="402.5" y="461" text-anchor="middle" font-size="12" fill="#9cb8aa">42.6% unclear docs</text>
+  <text x="402.5" y="478" text-anchor="middle" font-size="12" fill="#9cb8aa">67.7% mobile web</text>
+  <rect x="550" y="408" width="215" height="86" rx="12" fill="#0e1712" stroke="#fbbf24" stroke-width="2"/>
+  <text x="657.5" y="438" text-anchor="middle" font-size="15.5" font-weight="700" fill="#ecfdf5">A/B Test Lab</text>
+  <text x="657.5" y="461" text-anchor="middle" font-size="12" fill="#9cb8aa">Checklist + AIS sync</text>
+  <text x="657.5" y="478" text-anchor="middle" font-size="12" fill="#9cb8aa">+6.8 pp · p &lt; 0.001</text>
+  <rect x="805" y="408" width="215" height="86" rx="12" fill="#0e1712" stroke="#00e676" stroke-width="2"/>
+  <text x="912.5" y="438" text-anchor="middle" font-size="15.5" font-weight="700" fill="#ecfdf5">RICE Roadmap</text>
+  <text x="912.5" y="461" text-anchor="middle" font-size="12" fill="#9cb8aa">I1–I5 priority matrix</text>
+  <text x="912.5" y="478" text-anchor="middle" font-size="12" fill="#9cb8aa">30 / 60 / 90 plan</text>
+  <line x1="257" y1="451" x2="291" y2="451" stroke="#00e676" stroke-width="2.2" marker-end="url(#arr_00e676)"/>
+  <line x1="512" y1="451" x2="546" y2="451" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arr_fbbf24)"/>
+  <line x1="767" y1="451" x2="801" y2="451" stroke="#00e676" stroke-width="2.2" marker-end="url(#arr_00e676)"/>
+
+  <!-- Row 4 -->
+  <rect x="40" y="542" width="980" height="72" rx="12" fill="#081f13" stroke="#00e676" stroke-width="2"/>
+  <text x="530.0" y="572.24" text-anchor="middle" font-size="16" font-weight="700" fill="#00e676">Decision: Ship Personalized Document Checklist  →  4 / 4 Guardrails Pass</text>
+  <text x="530.0" y="593.84" text-anchor="middle" font-size="12.5" fill="#ecfdf5">Conservative +5 pp lift projects +174 completed filings &amp; +₹1.57L per 10k visitors  (₹18.86L / 120k season)</text>
+
+  <!-- Footer -->
+  <text x="530" y="640" text-anchor="middle" font-size="11.5" fill="#9cb8aa">Live: finsight-two-psi.vercel.app   ·   Repo: github.com/Lava2403/Finsight   ·   Editable source: docs/finsight-overview.excalidraw</text>
+</svg>
