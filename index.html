@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinSight — Tax Filing Funnel Analytics</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300e676'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='19' font-weight='700' fill='%2304130b'%3E%E2%82%B9%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand" style="text-decoration:none;">
+        <span class="brand-mark">₹</span>
+        <span>FinSight</span>
+        <span class="brand-tag">Analytics</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Case study sections">
+        <a href="#funnel" class="nav-link active">Funnel</a>
+        <a href="#pivots" class="nav-link">Pivots</a>
+        <a href="#sql" class="nav-link">SQL Lab</a>
+        <a href="#dataset" class="nav-link">Dataset</a>
+        <a href="#ab-test" class="nav-link">A/B Test</a>
+        <a href="#recommendations" class="nav-link">Roadmap</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-sm" id="btnPrint">PDF</button>
+        <div class="dropdown" id="downloadDropdown">
+          <button class="btn btn-primary btn-sm" id="btnDownloads" aria-haspopup="true" aria-expanded="false">
+            Files ▾
+          </button>
+          <div class="dropdown-menu" role="menu">
+            <a class="dropdown-item" href="excel/FinSight_Tax_Funnel_Analysis.xlsx" download>
+              <strong>Excel (.xlsx)</strong>
+              <span>7 sheets · live formulas</span>
+            </a>
+            <a class="dropdown-item" href="data/finsight_tax_funnel_10000.csv" download>
+              <strong>Dataset (.csv)</strong>
+              <span>10,000 simulated rows</span>
+            </a>
+            <a class="dropdown-item" href="sql/finsight_queries.sql" download>
+              <strong>SQL (.sql)</strong>
+              <span>8 analytics queries</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="hero-pills">
+          <span class="pill pill-green">10,000 Simulated Users</span>
+          <span class="pill pill-gold">AY 2026–27</span>
+          <span class="pill">No Login Needed</span>
+        </div>
+        <h1>Plug the <span class="neon">48.1%</span> Document Upload Leak</h1>
+        <p>
+          Tax-filing funnel diagnostics from visit to e-file: live SQL, Excel-style pivots, root-cause breakdowns, and an A/B test revenue model.
+        </p>
+        <div class="hero-cta">
+          <a href="#ab-test" class="btn btn-primary">A/B Test Calculator</a>
+          <a href="#sql" class="btn">Run SQL Lab</a>
+          <a href="excel/FinSight_Tax_Funnel_Analysis.xlsx" class="btn" download>Excel (.xlsx)</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="hero-callout">
+          <div class="hero-callout-label">Biggest Drop-Off Stage</div>
+          <div class="hero-callout-value" id="heroDropValue">48.1%</div>
+          <p id="heroDropText">
+            <strong>2,600 of 5,400</strong> users exit before uploading documents — holding overall filing conversion at <strong>18.0%</strong>.
+          </p>
+        </div>
+        <div class="hero-meta-grid">
+          <div class="hero-meta-box">
+            <div class="lbl">Root Cause</div>
+            <div class="val">Unclear doc list (42.6%)</div>
+          </div>
+          <div class="hero-meta-box">
+            <div class="lbl">Fix</div>
+            <div class="val">Checklist + AIS sync</div>
+          </div>
+          <div class="hero-meta-box">
+            <div class="lbl">Stack</div>
+            <div class="val">HTML · CSS · JS · SQL · XLSX</div>
+          </div>
+          <div class="hero-meta-box">
+            <div class="lbl">Annual Upside</div>
+            <div class="val" style="color:var(--gold);">+₹18.86L / 120k</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Global Filters -->
+    <section class="filter-bar" aria-label="Global cohort filters">
+      <div class="filter-group">
+        <label for="fSegment">Segment</label>
+        <select id="fSegment"></select>
+      </div>
+      <div class="filter-group">
+        <label for="fChannel">Channel</label>
+        <select id="fChannel"></select>
+      </div>
+      <div class="filter-group">
+        <label for="fDevice">Device</label>
+        <select id="fDevice"></select>
+      </div>
+      <div class="filter-group">
+        <label for="fExperience">Experience</label>
+        <select id="fExperience"></select>
+      </div>
+      <div class="filter-group">
+        <label for="fMonth">Month</label>
+        <select id="fMonth"></select>
+      </div>
+      <div class="filter-status">
+        <span class="cohort-chip" id="cohortChip">10,000 / 10,000 users</span>
+        <button class="btn btn-sm" id="btnResetFilters">Reset</button>
+      </div>
+    </section>
+
+    <!-- KPI Strip -->
+    <section class="kpi-grid" aria-label="Key funnel metrics">
+      <div class="kpi-card">
+        <div class="kpi-label">Visited / Activation</div>
+        <div class="kpi-value" id="kpiVisited">10,000</div>
+        <div class="kpi-sub" id="kpiVisitedSub">54.0% activated (5,400)</div>
+      </div>
+      <div class="kpi-card highlight">
+        <div class="kpi-label">Overall CR</div>
+        <div class="kpi-value" id="kpiOverallCR">18.0%</div>
+        <div class="kpi-sub" id="kpiCompletedSub">1,800 filings</div>
+      </div>
+      <div class="kpi-card alert">
+        <div class="kpi-label">Upload Drop-Off</div>
+        <div class="kpi-value" id="kpiUploadDrop">48.1%</div>
+        <div class="kpi-sub" id="kpiUploadDropSub">2,600 of 5,400</div>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-label">Revenue (INR)</div>
+        <div class="kpi-value" id="kpiRevenue">₹16.26L</div>
+        <div class="kpi-sub" id="kpiArpuSub">₹903 / filing</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Upload Ticket Rate</div>
+        <div class="kpi-value" id="kpiTicketRate">18.2%</div>
+        <div class="kpi-sub" id="kpiUploadMinsSub">13.7m avg upload</div>
+      </div>
+    </section>
+
+    <!-- 01 FUNNEL -->
+    <section class="section" id="funnel">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">01 · Diagnostics</div>
+          <h2 class="section-title">Conversion Funnel</h2>
+          <p class="section-desc">Click any stage to inspect drop-off reasons.</p>
+        </div>
+        <span class="pill pill-red" id="worstStageBadge">Largest drop: Uploaded documents (48.1%)</span>
+      </div>
+
+      <div class="grid-funnel">
+        <div class="card">
+          <div class="card-title-row">
+            <div>
+              <h3 class="card-title">6-Stage Tax Filing Funnel</h3>
+              <p class="card-subtitle">Red marks peak drop-off · Gold marks completed filings</p>
+            </div>
+          </div>
+          <div class="funnel-list" id="funnelList"></div>
+          <div class="funnel-hint">Select a row to view root causes.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <div>
+              <h3 class="card-title" id="inspectorTitle">Drop-Off: Uploaded documents</h3>
+              <p class="card-subtitle" id="inspectorSubtitle">2,600 exited (48.1% drop)</p>
+            </div>
+          </div>
+          <div class="inspector-list" id="inspectorReasons"></div>
+          <div class="inspector-stat-strip" id="inspectorStats"></div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 16px;">
+        <div class="card">
+          <div class="card-title-row">
+            <h3 class="card-title">Upload Drop-Off by Segment</h3>
+          </div>
+          <div class="bar-chart-list" id="chartSegmentDrop"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <h3 class="card-title">Upload Drop-Off by Device</h3>
+          </div>
+          <div class="bar-chart-list" id="chartDeviceDrop"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <h3 class="card-title">First-Time vs. Returning</h3>
+          </div>
+          <div class="bar-chart-list" id="chartExperienceDrop"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <h3 class="card-title">Revenue / Visitor by Channel</h3>
+          </div>
+          <div class="bar-chart-list" id="chartChannelRev"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 PIVOT TABLES -->
+    <section class="section" id="pivots">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">02 · Pivot Tables</div>
+          <h2 class="section-title">Interactive Pivot Builder</h2>
+          <p class="section-desc">Cross-tab any two dimensions. Full formula version in <a href="excel/FinSight_Tax_Funnel_Analysis.xlsx" download>.xlsx</a>.</p>
+        </div>
+        <button class="btn btn-sm" id="btnExportPivot">Export CSV</button>
+      </div>
+
+      <div class="card">
+        <div class="preset-strip" id="pivotPresets">
+          <button class="preset-chip active" data-row="segment" data-col="device" data-metric="upload_drop">Segment × Device</button>
+          <button class="preset-chip" data-row="device" data-col="experience" data-metric="upload_drop">Device × Experience</button>
+          <button class="preset-chip" data-row="channel" data-col="plan" data-metric="revenue">Channel × Revenue</button>
+          <button class="preset-chip" data-row="segment" data-col="experience" data-metric="overall_cr">Segment × CR %</button>
+          <button class="preset-chip" data-row="month" data-col="channel" data-metric="users">Month × Channel</button>
+        </div>
+
+        <div class="pivot-controls">
+          <div class="filter-group">
+            <label for="pivotRow">Rows</label>
+            <select id="pivotRow"></select>
+          </div>
+          <div class="filter-group">
+            <label for="pivotCol">Columns</label>
+            <select id="pivotCol"></select>
+          </div>
+          <div class="filter-group">
+            <label for="pivotMetric">Metric</label>
+            <select id="pivotMetric"></select>
+          </div>
+        </div>
+
+        <div class="table-wrap" id="pivotTableWrap"></div>
+      </div>
+    </section>
+
+    <!-- 03 SQL LAB -->
+    <section class="section" id="sql">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">03 · SQL Lab</div>
+          <h2 class="section-title">Live Query Runner</h2>
+          <p class="section-desc">8 PostgreSQL / BigQuery queries executed live on your active filter.</p>
+        </div>
+        <a href="sql/finsight_queries.sql" class="btn btn-sm" download>Download .sql</a>
+      </div>
+
+      <div class="sql-layout">
+        <div class="sql-sidebar" id="sqlSidebar"></div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <div>
+              <h3 class="card-title" id="sqlTitle">Funnel Conversion &amp; Drop-Off</h3>
+              <p class="card-subtitle" id="sqlQuestion">Which step drops the most users?</p>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-sm" id="btnCopySql">Copy</button>
+              <button class="btn btn-primary btn-sm" id="btnRunSql">▶ Run</button>
+            </div>
+          </div>
+
+          <div class="sql-editor-box">
+            <div class="sql-editor-bar">
+              <span>finsight_queries.sql</span>
+              <span id="sqlCohortTag">10,000 rows</span>
+            </div>
+            <pre class="sql-code" id="sqlCode"></pre>
+          </div>
+
+          <div class="sql-insight" id="sqlInsight"></div>
+
+          <div class="table-wrap" id="sqlResultWrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 DATASET -->
+    <section class="section" id="dataset">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">04 · Raw Data</div>
+          <h2 class="section-title">Dataset Explorer</h2>
+          <p class="section-desc">Search, sort, and export any slice of the 10,000 simulated records.</p>
+        </div>
+        <button class="btn btn-sm" id="btnExportFilteredCsv">Export CSV</button>
+      </div>
+
+      <div class="card">
+        <div class="dataset-toolbar">
+          <input type="text" id="dataSearch" class="control-input search-input" placeholder="Search ID, segment, or reason..." />
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <select id="dataStageFilter" class="control-input" aria-label="Filter by drop-off stage">
+              <option value="all">All Stages</option>
+              <option value="Document Upload">Drop: Document Upload</option>
+              <option value="Account Creation">Drop: Account Creation</option>
+              <option value="Income Details">Drop: Income Details</option>
+              <option value="Return Review">Drop: Return Review</option>
+              <option value="Final Filing">Drop: Final Filing</option>
+              <option value="Completed">Completed</option>
+            </select>
+            <span class="mono" style="font-size:0.76rem; color:var(--ink-muted);" id="dataCountLabel">10,000 rows</span>
+          </div>
+        </div>
+
+        <div class="table-wrap" id="datasetTableWrap"></div>
+
+        <div class="pagination">
+          <div id="pageInfo">Showing 1–12 of 10,000</div>
+          <div class="page-controls">
+            <button class="btn btn-sm" id="btnPrevPage">← Prev</button>
+            <span class="mono" id="pageNumLabel" style="padding:0 8px; font-size:0.78rem;">Page 1 / 834</span>
+            <button class="btn btn-sm" id="btnNextPage">Next →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 A/B TEST LAB -->
+    <section class="section" id="ab-test">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">05 · Experimentation</div>
+          <h2 class="section-title">A/B Test Lab</h2>
+          <p class="section-desc">Size the test and estimate INR revenue lift.</p>
+        </div>
+        <span class="pill pill-green">Target: 51.9% → 56.9%+ Upload CR</span>
+      </div>
+
+      <div class="ab-hypothesis-banner">
+        <div class="label">Hypothesis</div>
+        <p>
+          Replace the generic upload wall with a <strong>personalized document checklist + AIS/Form 16 auto-fetch</strong> to lift Upload CR by <strong>+5.0 pp</strong> — addressing the 42.6% who don’t know which docs are required.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title-row">
+            <h3 class="card-title">Sample Size &amp; Revenue Calculator</h3>
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head">
+              <span>Target Lift (MDE)</span>
+              <span class="mono" id="lblMde">+5.0 pp</span>
+            </div>
+            <input type="range" id="inMde" min="2" max="15" step="0.5" value="5" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head">
+              <span>Baseline Upload CR (p₀)</span>
+              <span class="mono" id="lblBase">51.9%</span>
+            </div>
+            <input type="range" id="inBase" min="30" max="75" step="0.1" value="51.9" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head">
+              <span>Daily Eligible Users</span>
+              <span class="mono" id="lblDaily">250 / day</span>
+            </div>
+            <input type="range" id="inDaily" min="100" max="1500" step="50" value="250" />
+          </div>
+
+          <div class="grid-2" style="gap:10px;">
+            <div class="filter-group">
+              <label for="inAlpha">Alpha (α)</label>
+              <select id="inAlpha">
+                <option value="0.05" selected>0.05 (95% conf.)</option>
+                <option value="0.01">0.01 (99% conf.)</option>
+                <option value="0.10">0.10 (90% conf.)</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="inPower">Power (1 − β)</label>
+              <select id="inPower">
+                <option value="0.80" selected>80%</option>
+                <option value="0.85">85%</option>
+                <option value="0.90">90%</option>
+                <option value="0.95">95%</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ab-results-grid" style="margin-top:14px;">
+            <div class="ab-stat">
+              <div class="k">Sample / Arm</div>
+              <div class="v" id="abPerArm">1,557</div>
+              <div class="n" id="abTotalSample">3,114 total</div>
+            </div>
+            <div class="ab-stat">
+              <div class="k">Duration</div>
+              <div class="v" id="abDuration">14 days</div>
+              <div class="n" id="abDurationNote">min 14d cycle</div>
+            </div>
+            <div class="ab-stat win">
+              <div class="k">+Filings / 10k</div>
+              <div class="v" id="abIncFilings">+174</div>
+              <div class="n" id="abNewCR">18.0% → 19.7% CR</div>
+            </div>
+            <div class="ab-stat gold">
+              <div class="k">Annual Lift (120k)</div>
+              <div class="v" id="abAnnualRev">₹18.86L</div>
+              <div class="n" id="abCohortRev">+₹1.57L / 10k</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <h3 class="card-title">Control vs. Treatment</h3>
+          </div>
+
+          <div class="mockup-grid">
+            <div class="mockup-card">
+              <div class="mockup-bar">
+                <span>Control</span>
+                <span style="color:var(--danger);">48.1% drop</span>
+              </div>
+              <div class="mockup-body">
+                <strong>Upload tax documents</strong>
+                <p style="margin:4px 0 0; font-size:0.74rem; color:var(--ink-muted);">
+                  Upload Form 16, statements, gains &amp; 80C PDFs.
+                </p>
+                <div class="dropzone-fake">
+                  <div style="font-size:1.25rem;">📄</div>
+                  <div style="font-weight:700; color:var(--ink); margin-top:4px;">Drop files here</div>
+                  <div style="font-size:0.7rem;">PDF / CSV / ZIP · 10 MB max</div>
+                </div>
+                <p style="margin:10px 0 0; font-size:0.71rem; color:var(--danger);">
+                  No guidance · high mobile friction
+                </p>
+              </div>
+            </div>
+
+            <div class="mockup-card treatment">
+              <div class="mockup-bar">
+                <span>Treatment</span>
+                <span>+5 pp target</span>
+              </div>
+              <div class="mockup-body">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <strong>Your 3-step list</strong>
+                  <span class="mono" style="font-size:0.7rem; color:var(--brand); font-weight:700;">1/3 done</span>
+                </div>
+                <div class="checklist-item done">
+                  <div>
+                    <div style="font-weight:700; font-size:0.76rem;">✓ AIS &amp; 26AS</div>
+                    <div style="font-size:0.68rem; color:var(--ink-muted);">Auto-fetched</div>
+                  </div>
+                  <span class="tag" style="background:var(--brand-soft); color:var(--brand);">Ready</span>
+                </div>
+                <div class="checklist-item">
+                  <div>
+                    <div style="font-weight:700; font-size:0.76rem;">Form 16</div>
+                    <div style="font-size:0.68rem; color:var(--ink-muted);">PDF or HR pull</div>
+                  </div>
+                  <span class="tag" style="background:var(--gold-soft); color:var(--gold);">Upload</span>
+                </div>
+                <div class="checklist-item">
+                  <div>
+                    <div style="font-weight:700; font-size:0.76rem;">80C Proofs</div>
+                    <div style="font-size:0.68rem; color:var(--ink-muted);">Optional</div>
+                  </div>
+                  <span class="tag" style="background:var(--surface-elevated); color:var(--ink-secondary);">Skip</span>
+                </div>
+                <div style="margin-top:9px; font-size:0.7rem; color:var(--brand); font-weight:700; text-align:center; padding:5px; border:1px solid rgba(0,230,118,0.35); border-radius:4px; background:var(--surface-tint);">
+                  Continue on Desktop / WhatsApp
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="spec-grid">
+        <div class="spec-box">
+          <h4>Metrics</h4>
+          <ul>
+            <li>Primary: Upload CR %</li>
+            <li>Overall Filing CR %</li>
+            <li>Median upload time</li>
+          </ul>
+        </div>
+        <div class="spec-box">
+          <h4>Guardrails</h4>
+          <ul>
+            <li>AIS mismatch rate</li>
+            <li>Tickets / 1k users</li>
+            <li>Review → File ≥ 84%</li>
+          </ul>
+        </div>
+        <div class="spec-box">
+          <h4>Protocol</h4>
+          <ul>
+            <li>Unit: user_id hash</li>
+            <li>Stratify: exp × device</li>
+            <li>Min runtime: 14 days</li>
+          </ul>
+        </div>
+        <div class="spec-box">
+          <h4>Decision</h4>
+          <ul>
+            <li>Ship: +3 pp, p &lt; 0.05</li>
+            <li>Iterate: 1st-time lift only</li>
+            <li>Kill: tickets +10%+</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Simulated Experiment Results Readout -->
+      <div class="card" id="expResultsCard" style="margin-top: 16px;">
+        <div class="card-title-row">
+          <div>
+            <h3 class="card-title">Simulated Experiment Results <span class="pill" style="margin-left:6px; font-size:0.65rem; vertical-align:middle;">14-Day Readout · n = 3,200</span></h3>
+            <p class="card-subtitle">Post-test two-proportion z-test (α = 0.05, 50/50 split on Income-Entered users)</p>
+          </div>
+          <span class="verdict-pill" id="expVerdictPill">✓ SHIP TO 100%</span>
+        </div>
+
+        <div class="exp-metrics-strip" id="expMetricsStrip"></div>
+
+        <div class="table-wrap" style="margin-top: 14px;" id="expResultsTableWrap"></div>
+      </div>
+    </section>
+
+    <!-- 06 ROADMAP -->
+    <section class="section" id="recommendations">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">06 · Recommendations</div>
+          <h2 class="section-title">Growth Roadmap</h2>
+          <p class="section-desc">5 RICE-ranked bets mapped by impact vs. effort.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 16px;">
+        <div class="card">
+          <div class="card-title-row">
+            <h3 class="card-title">Impact vs. Effort Matrix</h3>
+          </div>
+          <div class="matrix-wrap" id="impactMatrix"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <h3 class="card-title">RICE Priority Table</h3>
+          </div>
+          <div class="table-wrap" id="roadmapTableWrap"></div>
+        </div>
+      </div>
+
+      <div class="roadmap-grid">
+        <div class="phase-card">
+          <div class="phase-tag">Days 1–30</div>
+          <h3>Quick Wins</h3>
+          <ul>
+            <li>A/B test Personalized Checklist</li>
+            <li>PDF password helper &amp; checks</li>
+            <li>Track upload error sub-events</li>
+          </ul>
+        </div>
+        <div class="phase-card">
+          <div class="phase-tag">Days 31–60</div>
+          <h3>Core Leverage</h3>
+          <ul>
+            <li>Mobile → Desktop magic link</li>
+            <li>1-click Broker CSV &amp; AIS sync</li>
+            <li>24h WhatsApp return nudges</li>
+          </ul>
+        </div>
+        <div class="phase-card">
+          <div class="phase-tag">Days 61–90</div>
+          <h3>Scale &amp; Monetize</h3>
+          <ul>
+            <li>Shift spend to HR / Referral</li>
+            <li>CA upsell on stalled uploads</li>
+            <li>Load-test for July peak</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div><strong>FinSight</strong> · Simulated Tax Funnel Analytics (N = 10,000)</div>
+      <div>
+        <a href="data/finsight_tax_funnel_10000.csv" download>CSV</a> ·
+        <a href="sql/finsight_queries.sql" download>SQL</a> ·
+        <a href="excel/FinSight_Tax_Funnel_Analysis.xlsx" download>XLSX</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/dataset.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
