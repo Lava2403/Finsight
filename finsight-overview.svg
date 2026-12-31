@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 660" width="1060" height="660" style="background:#FFFFFF; font-family:'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE',cursive,sans-serif;">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L9,4 z" fill="#334155"/>
+    </marker>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#E2E8F0"/>
+    </pattern>
+  </defs>
+
+  <!-- Crisp white dot-grid notebook background -->
+  <rect width="1060" height="660" rx="18" fill="#FFFFFF"/>
+  <rect width="1060" height="660" rx="18" fill="url(#dots)"/>
+  <rect x="6" y="6" width="1048" height="648" rx="14" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 4"/>
+
+  <!-- Header -->
+  <text x="530" y="48" text-anchor="middle" font-size="27" font-weight="700" fill="#1E293B">FinSight — What It Does &amp; How It Works!</text>
+  <text x="530" y="74" text-anchor="middle" font-size="14" fill="#64748B">a simple flowchart from problem  →  data &amp; tools  →  dashboard  →  data-backed fix</text>
+
+  <!-- Section Labels -->
+  <text x="48" y="114" font-size="13" font-weight="700" fill="#BE185D">1. Why does this project exist?</text>
+  <text x="48" y="242" font-size="13" font-weight="700" fill="#0369A1">2. What is inside FinSight?</text>
+  <text x="48" y="396" font-size="13" font-weight="700" fill="#6D28D9">3. How do you use it? (4 easy steps)</text>
+  <text x="48" y="534" font-size="13" font-weight="700" fill="#15803D">4. What is the final takeaway?</text>
+
+  <!-- ROW 1: Problem -->
+  <rect x="44" y="128" width="290" height="76" rx="22" fill="#E0F2FE" stroke="#334155" stroke-width="2.2"/>
+  <text x="189" y="160" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">10,000 People Visit</text>
+  <text x="189" y="184" text-anchor="middle" font-size="13" fill="#334155">want to file income tax (ITR)</text>
+
+  <line x1="336" y1="166" x2="380" y2="166" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <rect x="385" y="128" width="290" height="76" rx="22" fill="#FFE4E6" stroke="#334155" stroke-width="2.2"/>
+  <text x="530" y="160" text-anchor="middle" font-size="16" font-weight="700" fill="#9F1239">48.1% Drop at Upload!</text>
+  <text x="530" y="184" text-anchor="middle" font-size="13" fill="#881337">2,600 of 5,400 leave early :(</text>
+
+  <line x1="677" y1="166" x2="721" y2="166" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <rect x="726" y="128" width="290" height="76" rx="22" fill="#FEF9C3" stroke="#334155" stroke-width="2.2"/>
+  <text x="871" y="160" text-anchor="middle" font-size="16" font-weight="700" fill="#854D0E">Only 18% Finish Filing</text>
+  <text x="871" y="184" text-anchor="middle" font-size="13" fill="#713F12">1,800 completed (₹16.26L rev)</text>
+
+  <!-- ROW 2: What's Inside -->
+  <rect x="44" y="256" width="218" height="100" rx="20" fill="#DBEAFE" stroke="#334155" stroke-width="2.2"/>
+  <text x="153" y="288" text-anchor="middle" font-size="16" font-weight="700" fill="#1E3A8A">Simulated Data</text>
+  <text x="153" y="313" text-anchor="middle" font-size="12.5" fill="#1E40AF">10,000 user rows</text>
+  <text x="153" y="333" text-anchor="middle" font-size="12.5" fill="#1E40AF">CSV + dataset.js</text>
+
+  <line x1="264" y1="306" x2="294" y2="306" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <rect x="298" y="256" width="218" height="100" rx="20" fill="#DCFCE7" stroke="#334155" stroke-width="2.2"/>
+  <text x="407" y="288" text-anchor="middle" font-size="16" font-weight="700" fill="#14532D">SQL Queries</text>
+  <text x="407" y="313" text-anchor="middle" font-size="12.5" fill="#166534">8 analytics queries</text>
+  <text x="407" y="333" text-anchor="middle" font-size="12.5" fill="#166534">CTEs · Drop-offs · Sizing</text>
+
+  <line x1="518" y1="306" x2="542" y2="306" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <rect x="546" y="256" width="218" height="100" rx="20" fill="#EDE9FE" stroke="#334155" stroke-width="2.2"/>
+  <text x="655" y="288" text-anchor="middle" font-size="16" font-weight="700" fill="#4C1D95">Excel Workbook</text>
+  <text x="655" y="313" text-anchor="middle" font-size="12.5" fill="#5B21B6">Native PivotTable +</text>
+  <text x="655" y="333" text-anchor="middle" font-size="12.5" fill="#5B21B6">PivotChart + Formulas</text>
+
+  <line x1="766" y1="306" x2="792" y2="306" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <rect x="796" y="256" width="220" height="100" rx="20" fill="#FCE7F3" stroke="#334155" stroke-width="2.2"/>
+  <text x="906" y="288" text-anchor="middle" font-size="16" font-weight="700" fill="#831843">Live Web App</text>
+  <text x="906" y="313" text-anchor="middle" font-size="12.5" fill="#9D174D">Vercel + GitHub</text>
+  <text x="906" y="333" text-anchor="middle" font-size="12.5" fill="#9D174D">No sign-in needed!</text>
+
+  <!-- ROW 3: 4 Steps -->
+  <rect x="44" y="410" width="218" height="86" rx="20" fill="#FFEDD5" stroke="#334155" stroke-width="2.2"/>
+  <text x="153" y="440" text-anchor="middle" font-size="15.5" font-weight="700" fill="#7C2D12">1. Filter &amp; Slice</text>
+  <text x="153" y="464" text-anchor="middle" font-size="12" fill="#9A3412">pick segment, device,</text>
+  <text x="153" y="481" text-anchor="middle" font-size="12" fill="#9A3412">channel or month</text>
+
+  <line x1="264" y1="453" x2="294" y2="453" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <rect x="298" y="410" width="218" height="86" rx="20" fill="#FFE4E6" stroke="#334155" stroke-width="2.2"/>
+  <text x="407" y="440" text-anchor="middle" font-size="15.5" font-weight="700" fill="#881337">2. Find the Leak</text>
+  <text x="407" y="464" text-anchor="middle" font-size="12" fill="#9F1239">42.6% unclear docs</text>
+  <text x="407" y="481" text-anchor="middle" font-size="12" fill="#9F1239">67.7% mobile web drop</text>
+
+  <line x1="518" y1="453" x2="542" y2="453" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <rect x="546" y="410" width="218" height="86" rx="20" fill="#FEF3C7" stroke="#334155" stroke-width="2.2"/>
+  <text x="655" y="440" text-anchor="middle" font-size="15.5" font-weight="700" fill="#78350F">3. Test the Fix</text>
+  <text x="655" y="464" text-anchor="middle" font-size="12" fill="#92400E">Checklist A/B test</text>
+  <text x="655" y="481" text-anchor="middle" font-size="12" fill="#92400E">+6.8 pp, p &lt; 0.001</text>
+
+  <line x1="766" y1="453" x2="792" y2="453" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <rect x="796" y="410" width="220" height="86" rx="20" fill="#E0E7FF" stroke="#334155" stroke-width="2.2"/>
+  <text x="906" y="440" text-anchor="middle" font-size="15.5" font-weight="700" fill="#312E81">4. Plan Next Steps</text>
+  <text x="906" y="464" text-anchor="middle" font-size="12" fill="#3730A3">RICE priority matrix</text>
+  <text x="906" y="481" text-anchor="middle" font-size="12" fill="#3730A3">30 / 60 / 90 roadmap</text>
+
+  <!-- ROW 4: Outcome -->
+  <rect x="44" y="548" width="972" height="68" rx="24" fill="#DCFCE7" stroke="#334155" stroke-width="2.5"/>
+  <text x="530" y="577" text-anchor="middle" font-size="17" font-weight="700" fill="#14532D">Result: Ship Personalized Document Checklist  ✓  (All 4 Guardrails Pass!)</text>
+  <text x="530" y="601" text-anchor="middle" font-size="13" fill="#166534">Even a conservative +5 pp lift adds ~174 filings &amp; ₹1.57L per 10k users  (₹18.86L per 120k season)</text>
+
+  <!-- Footer -->
+  <text x="530" y="638" text-anchor="middle" font-size="11.5" fill="#64748B">Built with simulated AY 2026–27 tax filing data  ·  finsight-two-psi.vercel.app</text>
+</svg>
